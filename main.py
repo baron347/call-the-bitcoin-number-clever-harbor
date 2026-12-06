@@ -15,6 +15,9 @@ def main():
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert ENTRY.endswith("."), "entry must end with a full stop"
     assert ". " not in ENTRY, "entry must be one sentence"
+    # The call must name both the target moment and the price number.
+    assert "8 December 2026" in ENTRY, "entry must name the target moment"
+    assert "$44,150" in ENTRY, "entry must name the price number"
     here = os.path.dirname(os.path.abspath(__file__))
     # The grader runs the program with the repository mounted read-only and
     # sets MAKEFUN_OUTPUT_DIR to its writable output folder; honour it so
